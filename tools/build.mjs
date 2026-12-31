@@ -1,6 +1,6 @@
 // Development only. Both the app and the offline copy run in the browser.
 import { build } from 'esbuild';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const read = (file) => readFileSync(file, 'utf8');
@@ -52,6 +52,14 @@ const result = await build({
 const js = result.outputFiles[0].text;
 writeFileSync(output, js);
 console.log('Built', output);
+
+// Preserve the relative paths used by the import map, stylesheets and audio.
+// Only ship the site, leaving tests and development tools outside the web root.
+mkdirSync('public', { recursive: true });
+for (const path of ['index.html', 'assets', 'vendor']) {
+  cpSync(path, resolve('public', path), { recursive: true });
+}
+console.log('Built static site in public/');
 
 // Optional single HTML export, useful on machines without a web server.
 if (process.argv[2]) {

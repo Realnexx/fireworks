@@ -54,7 +54,7 @@ The game includes bright flashes. Reduced motion follows the device preference o
 
 ## Publish on Vercel
 
-Use the same extracted static files with `index.html` at the project root. Choose **Other** in [Vercel’s framework settings](https://vercel.com/docs/builds/configure-a-build) and leave the build command empty. The files are ready to serve directly.
+Import the GitHub repository with the repository root as the project root. The included [vercel.json](vercel.json) sets the build command to `npm run build` and the [output directory](https://vercel.com/docs/project-configuration/vercel-json#outputdirectory) to `public`. Each build copies `index.html`, `assets/` and `vendor/` there. GitHub Pages continues to use the files at the repository root.
 
 ## Rendering and project layout
 
