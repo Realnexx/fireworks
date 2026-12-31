@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8" /><title>Engine</title>
+<script type="importmap">
+  {
+    "imports": {
+      "three": "../vendor/three/three.module.js",
+      "three/addons/": "../vendor/three/addons/",
+      "gsap": "../vendor/gsap/index.js"
+    }
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+  }</style
+><canvas></canvas>
+<script type="module">
+  import { Stage } from '../assets/js/engine/Stage.js';
+  import { FireworksEngine } from '../assets/js/engine/FireworksEngine.js';
+  import { Controls } from '../assets/js/modules/Controls.js';
+  const canvas = document.querySelector('canvas');
+  const stage = new Stage(canvas);
+  const engine = new FireworksEngine(stage, { quality: 'high', density: 1, bloom: 0, brightness: 1 });
+  engine.intro = false;
+  let fired = 0;
+  new Controls(canvas, {
+    blocked: () => false,
+    parallax: () => {},
+    fire: ({ x, y }, charge) => {
+      engine.launch(x, y, fired++ % 9, charge);
+      engine.step(0.98);
+      if (engine.bursts.count > 0) document.title = 'PASS ' + fired;
+    },
+  });
+  engine.step(0);
+</script>

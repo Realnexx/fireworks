@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8" /><title>Stage check</title>
+<script type="importmap">
+  {
+    "imports": {
+      "three": "../vendor/three/three.module.js",
+      "three/addons/": "../vendor/three/addons/",
+      "gsap": "../vendor/gsap/index.js"
+    }
+  }
+</script>
+<style>
+  body {
+    margin: 0;
+  }</style
+><canvas></canvas>
+<script type="module">
+  import { Stage } from '../assets/js/engine/Stage.js';
+  import { ParticlePool } from '../assets/js/engine/Particle.js';
+  import { sphere } from '../assets/js/engine/Physics.js';
+  const stage = new Stage(document.querySelector('canvas'));
+  if (stage.project(0.5, 0.5, 0).length() > 1e-6 || Math.abs(stage.project(0.1, 0, 0).y - 50) > 1e-6)
+    throw Error('Bad projection');
+  const pool = new ParticlePool(stage.scene, 200, 60);
+  for (let i = 0; i < 210; i++)
+    pool.add(
+      { x: 0, y: 0, z: 0 },
+      sphere(i, 200).map((c) => c * 42),
+      0,
+      2,
+      7,
+      '#ff8030',
+      '#ffc968',
+      1.15,
+      8,
+      0.55,
+    );
+  pool.update(0.75, 1);
+  stage.draw();
+  if (pool.count !== 200 || stage.renderer.info.render.points !== 12000) throw Error('pool capacity');
+  pool.update(3, 1);
+  if (pool.count) throw Error('pool reuse');
+  document.title = 'PASS';
+</script>

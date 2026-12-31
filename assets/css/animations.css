@@ -1,0 +1,391 @@
+/* The same animated glyphs feed the face, edge and shadow of the logo. */
+.wordmark .letter {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: letter-hop 4.6s calc(0.58s + var(--n) * 95ms) infinite;
+}
+@keyframes letter-hop {
+  0%,
+  17%,
+  100% {
+    transform: none;
+  }
+  4% {
+    transform: translateY(4px) scale(1.015, 0.97);
+  }
+  8% {
+    transform: translateY(-13px) rotate(-2deg) scale(1, 1.035);
+  }
+  13% {
+    transform: translateY(2px) scale(1.01, 0.98);
+  }
+}
+.wordmark {
+  animation: logo-float 4.6s ease-in-out infinite;
+}
+@keyframes logo-float {
+  0%,
+  100% {
+    transform: translateY(1%) rotate(-0.4deg);
+  }
+  48% {
+    transform: translateY(-2.2%) rotate(0.55deg);
+  }
+}
+.wordmark .electric {
+  transform-origin: 707px 78px;
+  animation: bolt-pop 4.6s ease-in-out infinite;
+}
+@keyframes bolt-pop {
+  24%,
+  44% {
+    transform: none;
+    filter: none;
+  }
+  31%,
+  38% {
+    transform: translateY(-5px) scale(1.08) rotate(3deg);
+    filter: brightness(1.38);
+  }
+  34% {
+    transform: rotate(-3deg);
+    filter: brightness(1.12);
+  }
+}
+.wordmark .crowning-stars use,
+.wordmark .glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-dance 2.3s ease-in-out infinite;
+}
+.crowning-stars g:nth-child(2) use {
+  animation-delay: -0.22s;
+}
+.crowning-stars g:nth-child(3) use {
+  animation-delay: 0.22s;
+}
+@keyframes star-dance {
+  0%,
+  51%,
+  100% {
+    scale: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  21% {
+    scale: 1.14;
+    translate: 0 -5px;
+    rotate: -9deg;
+  }
+  35% {
+    scale: 0.97;
+    rotate: 6deg;
+  }
+}
+.wordmark .glint {
+  animation: glint 2.65s ease-in-out infinite;
+}
+g:nth-last-child(2) > .glint {
+  animation-delay: -1.1s;
+}
+g:last-child > .glint {
+  animation-delay: -1.85s;
+}
+@keyframes glint {
+  0%,
+  100% {
+    scale: 0.44;
+    opacity: 0.65;
+    rotate: 0deg;
+  }
+  33% {
+    scale: 1.22;
+    opacity: 1;
+    rotate: 90deg;
+  }
+  65% {
+    scale: 0.48;
+    opacity: 0.58;
+    rotate: 180deg;
+  }
+}
+.logo-sweep {
+  transform: translateX(-230px);
+  animation: logo-sheen 4.6s ease-in-out infinite;
+}
+@keyframes logo-sheen {
+  0%,
+  45% {
+    transform: translateX(-230px) skewX(-22deg);
+  }
+  77%,
+  100% {
+    transform: translateX(830px) skewX(-22deg);
+  }
+}
+#welcome h2 b {
+  animation: tagline-glow 4.6s 1.15s ease-in-out infinite;
+}
+#welcome h2 b:nth-child(2) {
+  animation-delay: 1.32s;
+}
+#welcome h2 b:nth-child(3) {
+  animation-delay: 1.49s;
+}
+#welcome h2 b:nth-child(4) {
+  animation-delay: 1.66s;
+}
+@keyframes tagline-glow {
+  0%,
+  24%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: translateY(-0.16em);
+    color: #fff9ce;
+    text-shadow: 0 0 13px #ffaf17;
+  }
+}
+.tag span,
+.tag strong {
+  animation: tag-beat 4.6s 1.95s ease-in-out infinite;
+}
+.tag span:nth-child(2) {
+  animation-delay: 2.26s;
+}
+.tag strong {
+  animation-delay: 2.57s;
+}
+@keyframes tag-beat {
+  0%,
+  23%,
+  100% {
+    transform: none;
+  }
+  10% {
+    color: #fff;
+    transform: translateY(-0.15em);
+    text-shadow: 0 0 11px #54a4ff;
+  }
+}
+.tag strong {
+  animation-name: sabog;
+}
+@keyframes sabog {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  10% {
+    color: #ffe576;
+    transform: translate(4%, -8%) scale(1.1) rotate(-3deg);
+    text-shadow: 0 0 11px #ff8500;
+  }
+  18% {
+    transform: rotate(1deg);
+  }
+}
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(0.96);
+  }
+}
+@keyframes gleam {
+  0%,
+  62% {
+    left: -45%;
+  }
+  95%,
+  100% {
+    left: 120%;
+  }
+}
+@keyframes preview {
+  0% {
+    opacity: 0.1;
+    transform: scale(0.2);
+  }
+  40%,
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.15;
+    transform: scale(1.08) translateY(5px);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+#start:before {
+  pointer-events: none;
+  content: '';
+  position: absolute;
+  top: -20%;
+  width: 22%;
+  height: 140%;
+  z-index: -1;
+  transform: skewX(-23deg);
+  background: linear-gradient(90deg, transparent, #fff8, transparent);
+  animation: gleam 4.8s infinite;
+}
+.card svg {
+  animation: preview 2.8s ease-out infinite;
+}
+.card .wish-preview {
+  animation: float 2.8s ease-in-out infinite;
+}
+.hint i {
+  animation: float 2.5s infinite ease-in-out;
+}
+@keyframes liftoff {
+  9% {
+    transform: translate(-2px, 2px);
+  }
+  18% {
+    transform: translate(4px, -4px);
+  }
+  32% {
+    transform: none;
+  }
+}
+#start i {
+  animation: liftoff 3.6s ease-in-out infinite;
+}
+@keyframes press {
+  0%,
+  18%,
+  100% {
+    transform: translate(7px, 8px);
+  }
+  29%,
+  36% {
+    transform: scale(0.88);
+  }
+  51% {
+    transform: translate(10px, 11px);
+  }
+}
+@keyframes ripple {
+  0%,
+  28% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  68%,
+  100% {
+    transform: scale(2.45);
+    opacity: 0;
+  }
+}
+@keyframes flash {
+  0%,
+  27%,
+  66%,
+  100% {
+    transform: scale(0.82);
+    opacity: 0.14;
+  }
+  39% {
+    transform: scale(1.11);
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: translateY(0.3em) scale(0.64);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(-0.05em) scale(1.07);
+    opacity: 1;
+  }
+}
+@keyframes shine {
+  0%,
+  37% {
+    background-position:
+      100% 0,
+      0 0;
+  }
+  64%,
+  100% {
+    background-position:
+      0 0,
+      0 0;
+  }
+}
+@keyframes fire-pulse {
+  0%,
+  28%,
+  55%,
+  100% {
+    transform: none;
+  }
+  39% {
+    transform: translateY(-0.045em) scale(1.08);
+  }
+}
+.target {
+  animation: entrance 0.36s ease-out;
+}
+.target .wave {
+  animation: ripple 2.7s ease-out infinite;
+}
+.target .rays {
+  animation: flash 2.7s ease-out infinite;
+}
+.target .press {
+  animation: press 2.7s ease-in-out infinite;
+}
+.fire-title span,
+.fire-title strong {
+  animation:
+    pop 0.46s ease-out backwards,
+    shine 2.7s ease-in-out infinite;
+}
+.fire-title strong {
+  animation-delay: 90ms, 310ms;
+}
+.fire-title {
+  animation: float-title 2.7s ease-in-out infinite;
+}
+@keyframes float-title {
+  50% {
+    translate: 0 -0.07em;
+  }
+}
+.fire-title:before,
+.fire-title:after,
+#guide p {
+  animation: entrance 0.42s 0.28s ease-out backwards;
+}
+#guide i {
+  animation: fire-pulse 2.7s ease-in-out infinite;
+}
+dialog[open] {
+  animation: entrance 0.18s ease-out;
+}
+.reduced *,
+.reduced *:before,
+.reduced *:after {
+  animation: none !important;
+  transition: none !important;
+}
+.reduced #start:before,
+.reduced .wave {
+  display: none;
+}

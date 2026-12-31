@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080f25" />
+    <meta
+      name="description"
+      content="Light up Manila Bay with nine Pinoy paputok. Launch your own 3D fireworks or sit back for the Auto Show."
+    />
+    <title>LINTIK! — The Ultimate Pinoy Online Paputok</title>
+    <link rel="icon" href="./assets/images/favicon.svg" />
+    <link rel="preload" as="image" href="./assets/images/manila.png" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/css/animations.css" />
+    <link rel="stylesheet" href="./assets/css/responsive.css" />
+    <link rel="stylesheet" href="./assets/css/entry.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js",
+          "three/addons/": "./vendor/three/addons/",
+          "gsap": "./vendor/gsap/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas
+      id="sky"
+      aria-label="Fireworks above Manila Bay. Click or tap the sky to launch a paputok."
+    ></canvas>
+    <button id="enter" type="button" hidden>
+      <span class="entry-sparks" aria-hidden="true"></span>
+      <span class="entry-content">
+        <img class="entry-logo" src="./assets/images/logo.svg" alt="LINTIK!" width="826" height="294" draggable="false" />
+        <span class="entry-target" aria-hidden="true"></span>
+        <span class="fire-title">
+          <span><b class="desktop">Click</b><b class="touch">Tap</b> anywhere</span>
+          <strong>to enter</strong>
+        </span>
+        <span class="entry-sound">
+          <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          Sound starts on entry
+        </span>
+      </span>
+    </button>
+    <main inert hidden>
+      <header>
+        <div class="cluster">
+          <button
+            id="home"
+            hidden
+            class="glass square"
+            aria-label="Back to main menu"
+            title="Main menu"
+          >
+            <i data-icon="house"></i>
+          </button>
+          <button id="awards" class="glass" aria-label="Achievements" title="Achievements">
+            <i data-icon="trophy"></i><span>Achievements</span>
+          </button>
+        </div>
+        <div class="cluster">
+          <button
+            id="capture"
+            hidden
+            class="square glass"
+            aria-label="Save screenshot"
+            title="Save screenshot"
+          >
+            <i data-icon="camera"></i>
+          </button>
+          <button id="mute" class="square glass" aria-label="Mute sound" title="Mute sound (M)">
+            <i data-icon="volume-high"></i>
+          </button>
+          <button id="settings" class="square glass" aria-label="Settings" title="Settings">
+            <i data-icon="gear"></i>
+          </button>
+        </div>
+      </header>
+      <section id="welcome" aria-label="Welcome">
+        <div class="center">
+          <h1>
+            <button id="logo" aria-label="LINTIK!">
+              <svg aria-hidden="true" class="wordmark" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 826 294" fill="none">
+                <defs>
+                  <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                    <stop stop-color="#fff"/><stop offset=".49" stop-color="#fff"/><stop offset=".5" stop-color="#f0f8ff"/><stop offset="1" stop-color="#a9d8ff"/>
+                  </linearGradient>
+                  <linearGradient id="gold" x2="0" y2="1">
+                    <stop stop-color="#fff47c"/><stop offset=".42" stop-color="#ffda19"/><stop offset=".44" stop-color="#ffcb05"/><stop offset="1" stop-color="#ff8e00"/>
+                  </linearGradient>
+                  <linearGradient id="depth" x2="0" y2="1">
+                    <stop stop-color="#6fb1ff"/><stop offset=".64" stop-color="#266fff"/><stop offset="1" stop-color="#1040cf"/>
+                  </linearGradient>
+                  <g id="type">
+                    <path class="letter" style="--n:0" d="M2 6 53 3 50 120 109 119 104 161 0 166Z"/>
+                    <path class="letter" style="--n:1" d="M120 5 169 4 166 161 117 163Z"/>
+                    <path class="letter" style="--n:2" d="M181 5 227 4 269 81 267 3 312 2 311 162 266 161 224 88 224 162 179 162Z"/>
+                    <path class="letter" style="--n:3" d="M323 3 448 2 445 47 409 46 408 163 357 163 358 46 321 47Z"/>
+                    <path class="letter" style="--n:4" d="M458 3 506 2 505 164 456 163Z"/>
+                    <path class="letter" style="--n:5" d="M519 2 568 2 566 61 609 1 668 0 604 78 660 168 601 166 566 102 566 165 517 164Z"/>
+                  </g>
+                  <path id="bang" class="electric" d="M688 -5 753 -13 727 45 746 40 693 112 703 66 679 71Z M673 125 724 122 713 169 664 167Z"/>
+                  <g id="mark"><use xlink:href="#type"/><use xlink:href="#bang"/></g>
+                  <path id="star" d="M0-28 8-9 29-8 13 6 18 26 0 15-18 26-13 6-29-8-8-9Z"/>
+                  <path id="shine" fill="white" d="M0-19 3-3 17 0 3 3 0 19-3 3-17 0-3-3Z"/>
+                  <linearGradient id="sweep">
+                    <stop stop-color="#fff" stop-opacity="0"/>
+                    <stop offset=".36" stop-color="#fff" stop-opacity=".56"/>
+                    <stop offset=".55" stop-color="#fff"/>
+                    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                  </linearGradient>
+                  <mask id="wordMask"><use xlink:href="#type" fill="white"/></mask>
+                </defs>
+                <g transform="rotate(-4 407 155)">
+                  <g class="crowning-stars" transform="translate(406 39)" fill="url(#gold)" stroke="#fff694" stroke-width="1.7" stroke-linejoin="round">
+                    <g><use xlink:href="#star"/></g>
+                    <g transform="translate(-66 10) scale(.64) rotate(-12)"><use xlink:href="#star"/></g>
+                    <g transform="translate(66 10) scale(.64) rotate(12)"><use xlink:href="#star"/></g>
+                    <path fill="#ffc600" stroke="none" d="M-95 18-177 2-104 6ZM95 18 177 2 104 6Z"/>
+                  </g>
+                  <g transform="translate(64 79) skewX(-11)" stroke-linejoin="round">
+                    <g stroke="#040d38" stroke-width="26" fill="#040d38">
+                      <use xlink:href="#mark" y="20" x="1"/><use xlink:href="#mark"/>
+                    </g>
+                    <use xlink:href="#mark" stroke="#2869f0" stroke-width="18" fill="#1039c9" y="13"/>
+                    <use xlink:href="#mark" stroke="#1550e3" stroke-width="15" fill="url(#depth)" y="9"/>
+                    <use xlink:href="#mark" stroke="#08226f" stroke-width="13" fill="#09309b"/>
+                    <use xlink:href="#type" stroke="#4296ff" stroke-width="3" fill="#67baff" y="5"/>
+                    <use xlink:href="#type" stroke="white" stroke-width="2" fill="url(#ice)"/>
+                    <g mask="url(#wordMask)">
+                      <rect class="logo-sweep" width="146" height="190" y="-7" fill="url(#sweep)"/>
+                    </g>
+                    <use xlink:href="#bang" fill="#fa6810" stroke="#ff8d02" stroke-width="3" y="6"/>
+                    <use xlink:href="#bang" fill="url(#gold)" stroke="#ffed5d" stroke-width="2"/>
+                    <path class="electric" fill="#fffcc1" d="M691 -2 742 -9 697 1 685 46Z"/>
+                  </g>
+                  <g transform="translate(80 82) scale(1.2)"><use class="glint" xlink:href="#shine"/></g>
+                  <g transform="translate(671 76) scale(.73)"><use class="glint" xlink:href="#shine"/></g>
+                  <g transform="translate(545 241) scale(.86)"><use class="glint" xlink:href="#shine"/></g>
+                </g>
+              </svg>
+            </button>
+          </h1>
+          <h2><span><b>The Ultimate</b> <b>Pinoy</b> <b>Online</b> <b>Paputok</b></span></h2>
+          <p class="tag" lang="fil"><span>Walang usok.</span> <span>Walang gastos.</span> <strong>Puro sabog!</strong></p>
+          <div id="actions">
+            <button id="start" class="primary"><i data-icon="rocket"></i>Paputok Now!</button>
+            <button id="help" class="glass"><i data-icon="circle-question"></i>How to Play</button>
+          </div>
+        </div>
+        <div class="hint">
+          <i data-icon="computer-mouse"></i
+          ><span><b class="desktop">Click</b><b class="touch">Tap</b> anywhere to launch</span>
+        </div>
+      </section>
+      <section id="game" aria-label="Game controls" hidden>
+        <div class="score">
+          <div id="combo">0×</div>
+          <small>Combo</small>
+          <div class="meter"><div></div></div>
+        </div>
+        <div id="counter" hidden></div>
+        <div id="tools">
+          <div id="modeStatus" hidden>
+            <span></span><button id="endMode" aria-label="Stop mode"><i data-icon="xmark"></i></button>
+          </div>
+          <div id="dock" class="glass">
+            <button id="choose" title="Change paputok (P)">
+              <span id="selectedIcon"></span><span><small>Paputok</small><b id="selected"></b></span
+              ><i data-icon="shuffle"></i>
+            </button>
+            <div class="rule"></div>
+            <button id="auto" class="primary"><i data-icon="play"></i><span>Auto Show</span></button>
+            <button id="modes"><i data-icon="bars"></i><span>Modes</span></button>
+          </div>
+        </div>
+        <div id="guide">
+          <svg class="target" viewBox="0 0 120 112" aria-hidden="true">
+            <defs>
+              <linearGradient id="pointerLight" x1="0" y1="0" x2="0.2" y2="1">
+                <stop stop-color="#fff" offset=".4" />
+                <stop stop-color="#83ccff" offset="1" />
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="#ffd33b">
+              <circle class="wave" cx="55" cy="47" r="24" stroke-width="2" />
+              <circle cx="55" cy="47" r="22" stroke-width="3" />
+              <circle cx="55" cy="47" r="14" fill="#ffc81f" fill-opacity=".23" />
+            </g>
+            <g class="rays" stroke="#ffe680" stroke-linecap="round" stroke-width="3.8">
+              <path d="M55 15V5M31 23l-6-6M23 47H13M31 71l-6 6M79 23l6-6M87 47h10" />
+            </g>
+            <g class="press" fill="url(#pointerLight)" stroke="#091345" stroke-linejoin="round" stroke-width="4">
+              <path class="desktop" d="M54 45l12 49 10-13 13 20 10-7-14-19 17-4Z" />
+              <path class="touch" d="M49 75V46a6 6 0 0 1 12 0v17a6 6 0 0 1 11 1 6 6 0 0 1 11 3c5-4 11 0 11 6v11c0 8-6 15-7 19H55c-3-9-19-18-22-25-3-6 2-11 8-8Z" />
+            </g>
+          </svg>
+          <div class="fire-title">
+            <span><b class="desktop">Click</b><b class="touch">Tap</b> to</span>
+            <strong>Fire!</strong>
+          </div>
+          <p>Hold to charge <i data-icon="bolt"></i> Drag for a trail</p>
+        </div>
+      </section>
+      <div id="toast" role="status" hidden></div>
+      <div id="skyMessage" role="status" class="sr-only"></div>
+      <div id="banner" hidden></div>
+      <div id="lite" hidden>Lite mode</div>
+    </main>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <div class="panelHead">
+        <h2 id="panelTitle"></h2>
+        <button id="close" class="glass square" aria-label="Close"><i data-icon="xmark"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <aside id="startup" role="alert" hidden>
+      <span>Loading fireworks…</span>
+    </aside>
+    <noscript>Please enable JavaScript to launch fireworks.</noscript>
+    <script id="boot">
+      // file:// cannot import ES modules in most browsers. Choose the local
+      // classic script first there, and keep it as a fallback on static hosts.
+      const message = document.getElementById('startup');
+      const pending = setTimeout(() => { message.hidden = !document.getElementById('enter').hidden; }, 1800);
+      function loadGame(offline) {
+        const script = document.createElement('script');
+        if (!offline) {
+          // Fetch and start the sound independently of the larger 3D engine.
+          // app.js imports the same module, so the browser evaluates it once.
+          import('./assets/js/startAudio.js').catch(() => {});
+          script.type = 'module';
+        }
+        script.src = offline ? './assets/lintik.offline.js' : './assets/js/app.js';
+        script.onerror = () => offline ? ready() : loadGame(true);
+        script.onload = ready;
+        document.body.append(script);
+      }
+      function ready() {
+        clearTimeout(pending);
+        message.hidden = !document.querySelector('main').hasAttribute('inert');
+        if (!message.hidden) {
+          message.textContent = 'Game files failed to load. Extract the entire ZIP and reopen index.html.';
+        }
+      }
+      loadGame(location.protocol === 'file:' || !HTMLScriptElement.supports?.('importmap'));
+    </script>
+  </body>
+</html>
